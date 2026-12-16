@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reto del tema · A2 · Módulo 3 · JUCUM English Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<!-- 🌳 RETO-DEL-TEMA (16-dic-2026 · A2 · Módulo 3) · Riego de «Mi bosque»: 5 preguntas tipo examen de UN tema (escucha, lectura con
+     paráfrasis, encontrar el error, construir con fichas trampa, unir oraciones escribiendo). Florece con 4/5 (80 %).
+     Uso: index.html?t=<id del Transform> (ver las claves del BANCO). La plataforma añade jucum_uid/jucum_mod/jucum_act=riego-<id>. -->
+<style>
+:root{--lp:#2EA84B;--ld:#1B5E20;--ll:#DFF5E3;--lm:#9FD3A2;--lg:linear-gradient(135deg,#43C062,#1F7A33);--tint:#F0F8F2;--text:#24302A;--soft:#66736B;--ok:#2E7D32;--okbg:#E8F5E9;--bad:#C62828;--badbg:#FDECEC;--sh:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.08)}
+[data-level="pre-a1"]{--lp:#F9A825;--ld:#8A4B00;--ll:#FFF6D0;--lm:#FFD966;--lg:linear-gradient(135deg,#F9A825,#EF7D00);--tint:#FFFAEB}
+[data-level="a1"]{--lp:#2196F3;--ld:#0D47A1;--ll:#E3F2FD;--lm:#90CAF9;--lg:linear-gradient(135deg,#1565C0,#2196F3);--tint:#F1F7FE}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--tint);color:var(--text);font-family:Nunito,system-ui,sans-serif;min-height:100vh}
+.mat{max-width:640px;margin:0 auto;min-height:100vh}
+.mhead{background:var(--lg);padding:14px 16px;display:flex;align-items:center;gap:11px;color:#fff;position:sticky;top:0;z-index:5}
+.mback{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);border:none;color:#fff;font-size:19px;cursor:pointer;flex:none}
+.mh-info{flex:1;min-width:0}.mh-info b{font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;display:block;line-height:1.2}.mh-info span{font-size:11.5px;opacity:.92;font-weight:800}
+.mh-count{background:rgba(255,255,255,.25);padding:5px 12px;border-radius:14px;font-weight:900;font-size:13px;flex:none}
+.pbar{height:6px;background:rgba(0,0,0,.06)}.pfill{height:100%;background:var(--lp);width:0;transition:width .4s}
+.mbody{padding:16px 16px 48px;display:grid;gap:14px}
+.intro{background:#fff;border-radius:18px;padding:16px;box-shadow:var(--sh);display:grid;gap:10px}
+.intro h1{margin:0;font-family:Fredoka,sans-serif;font-weight:600;font-size:21px;color:var(--ld)}
+.intro p{margin:0;font-size:14px;font-weight:700;color:var(--soft);line-height:1.5}
+.fmts{display:grid;gap:6px;margin:2px 0}
+.fmts div{display:flex;gap:9px;align-items:center;font-weight:800;font-size:13.5px;background:var(--tint);border-radius:10px;padding:7px 10px}
+.btn{border:0;border-radius:13px;padding:13px 16px;font-family:inherit;font-weight:900;font-size:15px;color:#fff;background:var(--lg);cursor:pointer;min-height:48px;box-shadow:var(--sh)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.o{background:#fff;color:var(--ld);border:1.5px solid var(--lm)}
+.q{background:#fff;border-radius:18px;padding:16px;box-shadow:var(--sh);display:grid;gap:12px}
+.qtag{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:900;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.qtag .i{font-size:20px}
+.consigna{background:var(--ll);border:1px solid var(--lm);border-radius:11px;padding:10px 12px;font-size:14px;font-weight:800;color:var(--ld);line-height:1.45}
+.consigna small{display:block;font-weight:700;color:var(--soft);font-size:12px;margin-top:2px}
+.say{display:flex;gap:8px;flex-wrap:wrap}
+.say button{border:0;border-radius:12px;background:#2F7FBF;color:#fff;font-family:inherit;font-weight:900;font-size:14px;padding:11px 14px;cursor:pointer;min-height:46px}
+.say button.slow{background:#fff;color:#1E4E74;border:1.5px solid #8EC2EE}
+.txt{font-size:16px;font-weight:700;line-height:1.55;background:#FAFCF9;border-left:4px solid var(--lp);border-radius:8px;padding:10px 12px}
+.ask{font-weight:900;font-size:15px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1.5px solid #DDE6DE;background:#fff;border-radius:12px;padding:11px 12px;font-family:inherit;font-weight:800;font-size:15px;color:var(--text);cursor:pointer;min-height:46px;line-height:1.35}
+.opt:hover{border-color:var(--lp)}
+.opt.ok{background:var(--okbg);border-color:#81C784;color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:#EF9A9A;color:var(--bad)}
+.opt:disabled{cursor:default}
+.segs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:16.5px;font-weight:800;line-height:1.5}
+.seg{border:0;border-bottom:3px solid var(--lm);background:#F6FBF6;border-radius:8px 8px 2px 2px;padding:6px 9px;font-family:inherit;font-weight:800;font-size:16px;color:var(--text);cursor:pointer}
+.seg.on{background:#FFF6D6;border-bottom-color:#E0A458}
+.seg.ok{background:var(--okbg);border-bottom-color:var(--ok)}.seg.bad{background:var(--badbg);border-bottom-color:var(--bad)}
+.noerr{justify-self:start;border:1.5px dashed #B9C7BC;background:#fff;border-radius:11px;padding:9px 13px;font-family:inherit;font-weight:900;font-size:14px;color:var(--soft);cursor:pointer;min-height:44px}
+.noerr.on{border-style:solid;border-color:#E0A458;background:#FFF6D6;color:#7A4300}
+.noerr.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}.noerr.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.line{min-height:52px;border:2px dashed var(--lm);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#FBFDFB}
+.line:empty::before{content:'Toca las fichas en orden';color:#A8B3AB;font-weight:700;font-size:13px;font-style:italic}
+.tiles{display:flex;flex-wrap:wrap;gap:7px}
+.tile{border:1.5px solid var(--lm);background:#fff;border-radius:10px;padding:8px 12px;font-family:inherit;font-weight:900;font-size:15.5px;color:var(--ld);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08);min-height:42px}
+.tile.used{opacity:.3;pointer-events:none}
+.pair{display:grid;gap:6px}
+.pair div{background:#FAFCF9;border:1px solid #E3EBE4;border-radius:10px;padding:9px 11px;font-weight:800;font-size:15px}
+.use{justify-self:start;background:#FFF6D6;border:1px solid #EED67A;color:#7A5200;border-radius:9px;padding:5px 10px;font-weight:900;font-size:13px}
+textarea{width:100%;min-height:76px;border:1.5px solid var(--lm);border-radius:12px;padding:11px;font-family:inherit;font-weight:700;font-size:16px;color:var(--text);resize:vertical;outline:none}
+textarea:focus{border-color:var(--lp);background:#FFFDF6}
+.fb{border-radius:12px;padding:11px 12px;font-weight:800;font-size:14px;line-height:1.5}
+.fb.ok{background:var(--okbg);color:#1B5E20;border:1px solid #A5D6A7}.fb.bad{background:var(--badbg);color:#8E1B1B;border:1px solid #EF9A9A}
+.fb .ans{display:block;margin-top:5px;color:var(--text);font-weight:900}
+.fb .sc{display:block;margin-top:5px;font-weight:700;color:var(--soft);font-style:italic}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1}
+.end{background:#fff;border-radius:18px;padding:20px 16px;box-shadow:var(--sh);display:grid;gap:12px;text-align:center}
+.end .em{font-size:56px;line-height:1}
+.end h2{margin:0;font-family:Fredoka,sans-serif;font-weight:600;font-size:23px;color:var(--ld)}
+.end .big{font-family:Fredoka,sans-serif;font-size:40px;font-weight:600;color:var(--ld)}
+.end p{margin:0;font-weight:700;font-size:14.5px;color:var(--soft);line-height:1.5}
+.dots{display:flex;justify-content:center;gap:7px}.dots span{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:14px}
+.dots .y{background:var(--ok)}.dots .n{background:#E57373}
+.err{background:#fff;border-radius:16px;padding:18px;box-shadow:var(--sh);font-weight:800;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-level="a2">
+<div class="mat">
+  <div class="mhead"><button class="mback" type="button" aria-label="Volver" onclick="volver()">←</button>
+    <div class="mh-info"><b id="hT">🎯 Reto del tema</b><span id="hS">A2 · Módulo 3 · Riego de Mi bosque</span></div>
+    <div class="mh-count" id="hC">0/5</div></div>
+  <div class="pbar"><div class="pfill" id="pf"></div></div>
+  <div class="mbody" id="app"></div>
+</div>
+<script>
+/* ───────── BANCO · 2 preguntas por formato y por tema (cada intento toma 1 de cada formato) ─────────
+   L = escucha · R = lectura (paráfrasis/verdadero) · E = encuentra el error · B = construye (con fichas trampa) · J = une las oraciones
+   En J, "(a|b)" marca variantes aceptadas y "(a|)" algo opcional. Se ignoran mayúsculas, puntuación y contracciones. */
+const BANK = {
+ 't1-tr': { n:'T1 · Adverbs of Manner',
+  L:[{say:'Please speak slowly. My grandmother can\'t hear very well.',q:'What does the speaker want?',o:['Talk in a slow way','Talk in a loud way','Stop talking'],a:0,why:'«slowly» = de manera lenta. Pide que hablen despacio.'},
+     {say:'Maria is a careful driver, but today she drove fast because she was late.',q:'How did Maria drive today?',o:['Carefully','Quickly','Slowly'],a:1,why:'«drove fast» = manejó rápido. «fast» ya es adverbio (no existe «fastly»).'}],
+  R:[{txt:'Tom works very hard. He always finishes his reports early and does them well.',q:'Which sentence is TRUE?',o:['Tom\'s reports are good.','Tom hardly works.','Tom finishes his reports late.'],a:0,why:'«does them well» = los hace bien. Ojo: «hard» = duro; «hardly» = casi no.'},
+     {txt:'The receptionist answered the phone politely and explained the new schedule clearly.',q:'Which sentence means the same?',o:['The receptionist was polite, and her explanation was clear.','The receptionist was rude, but her explanation was clear.','The schedule was clear, but the receptionist was not polite.'],a:0,why:'«politely» → fue amable (polite); «clearly» → explicó claro (clear).'}],
+  E:[{p:['She sings','very good','at the community events.'],bad:1,fix:'She sings very well at the community events.',why:'Para describir CÓMO se hace un verbo se usa el adverbio: «well», no «good».'},
+     {p:['He arrived late','because the bus','moved slowly in the traffic.'],bad:-1,fix:'',why:'Está bien: «late» ya es adverbio (sin -ly) y «slowly» describe cómo se movía el bus.'}],
+  B:[{cue:'Ella habla inglés con fluidez.',t:['She','speaks','English','fluently.'],x:['fluent','good'],ans:['She speaks English fluently.'],why:'Verbo + objeto + adverbio: «speaks English fluently».'},
+     {cue:'Por favor, maneja con cuidado esta noche.',t:['Please','drive','carefully','tonight.'],x:['careful','good'],ans:['Please drive carefully tonight.'],why:'«drive» + adverbio «carefully» (no el adjetivo «careful»).'}],
+  J:[{s:['He plays the guitar.','His playing is beautiful.'],use:'beautifully',ans:['He plays the guitar beautifully.','He beautifully plays the guitar.'],why:'El adverbio va normalmente después del verbo + objeto.'},
+     {s:['The nurse spoke to the child.','She was gentle.'],use:'gently',ans:['The nurse spoke (to the child gently|gently to the child).','The nurse gently spoke to the child.'],why:'«gentle» (adjetivo) → «gently» (adverbio) para describir cómo habló.'}]},
+ 't2-tr': { n:'T2 · Present Simple vs Present Continuous',
+  L:[{say:'I usually take the bus to work, but this week I\'m walking because the bus station is closed.',q:'How does the speaker go to work this week?',o:['By bus','On foot','By car'],a:1,why:'«usually take the bus» es lo habitual; «this week I\'m walking» es lo temporal.'},
+     {say:'Sorry, the dentist is seeing a patient right now. He sees patients until six.',q:'What is the dentist doing now?',o:['He is with a patient.','He is leaving at six.','He is on vacation.'],a:0,why:'«is seeing … right now» = ahora mismo; «sees patients until six» = su horario de siempre.'}],
+  R:[{txt:'Ana works at a bank. Right now she is helping a customer with a new account.',q:'Which sentence is TRUE?',o:['Ana\'s job is at a bank, and at this moment she is with a customer.','Ana is working at a bank only today.','Ana usually opens new accounts for herself.'],a:0,why:'«works» = su trabajo de siempre; «is helping right now» = lo que hace en este momento.'},
+     {txt:'We normally meet on Mondays, but this month we are meeting on Wednesdays.',q:'Which sentence means the same?',o:['The usual day is Monday; this month it is Wednesday.','The usual day is Wednesday.','They never meet on Mondays.'],a:0,why:'«normally meet» (hábito) vs «this month we are meeting» (temporal).'}],
+  E:[{p:['Look!','The baby','sleeps','on the sofa.'],bad:2,fix:'Look! The baby is sleeping on the sofa.',why:'«Look!» indica que pasa AHORA → presente continuo: «is sleeping».'},
+     {p:['My brother','is knowing','the answer to that question.'],bad:1,fix:'My brother knows the answer to that question.',why:'«know» es un verbo de estado: no se usa en continuo → «knows».'}],
+  B:[{cue:'¿Qué estás haciendo ahora?',t:['What','are','you','doing','now?'],x:['do','does'],ans:['What are you doing now?'],why:'Pregunta en continuo: What + are + you + -ing.'},
+     {cue:'Ella no trabaja los domingos.',t:['She','doesn\'t','work','on','Sundays.'],x:['isn\'t','works'],ans:['She doesn\'t work on Sundays.'],why:'Hábito negativo: doesn\'t + verbo base (work, sin -s).'}],
+  J:[{s:['My mother usually cooks dinner.','Today my father cooks dinner.'],use:'but',ans:['My mother usually cooks dinner but today my father is cooking( dinner|).'],why:'La segunda parte es solo de hoy → «is cooking».'},
+     {s:['Listen!','Someone knocks at the door.'],use:'is knocking',ans:['Listen someone is knocking (at|on) the door.'],why:'«Listen!» = ahora mismo → presente continuo.'}]},
+ 't3-tr': { n:'T3 · Verb Patterns: like + -ing / want to',
+  L:[{say:'I don\'t really enjoy waiting at the bank, so I want to open an online account.',q:'What does the speaker want?',o:['To open an online account','To wait at the bank','To close her account'],a:0,why:'«want to open» = quiere abrir. «enjoy waiting» = disfrutar esperar (no le gusta).'},
+     {say:'My son loves playing football, but he needs to finish his homework first.',q:'What must the son do first?',o:['Play football','Finish his homework','Watch football'],a:1,why:'«needs to finish … first» = primero tiene que terminar la tarea.'}],
+  R:[{txt:'Carla hates getting up early. She would like to find a job that starts at ten.',q:'Which sentence is TRUE?',o:['Carla doesn\'t like early mornings.','Carla likes getting up early.','Carla has a job that starts at ten.'],a:0,why:'«hates getting up early» = odia levantarse temprano. «would like to find» = todavía no lo tiene.'},
+     {txt:'Peter decided to learn English because he wants to travel.',q:'Which sentence means the same?',o:['Peter is learning English because of his travel plans.','Peter learned English while he was traveling.','Peter wants to teach English.'],a:0,why:'«decided to learn … because he wants to travel» = aprende por sus planes de viaje.'}],
+  E:[{p:['We','enjoy to cook','together on weekends.'],bad:1,fix:'We enjoy cooking together on weekends.',why:'«enjoy» siempre va con -ing: «enjoy cooking».'},
+     {p:['I\'d like','to make','an appointment for Friday.'],bad:-1,fix:'',why:'Está bien: «would like» va con «to» + verbo.'}],
+  B:[{cue:'Ella quiere cambiar su cita.',t:['She','wants','to','change','her','appointment.'],x:['changing','want'],ans:['She wants to change her appointment.'],why:'«want» + to + verbo; con she → «wants».'},
+     {cue:'No disfruto esperar en filas largas.',t:['I','don\'t','enjoy','waiting','in','long','lines.'],x:['to','wait'],ans:['I don\'t enjoy waiting in long lines.'],why:'«enjoy» + -ing → «enjoy waiting».'}],
+  J:[{s:['I need something.','I renew my passport.'],use:'need to',ans:['I need to renew my passport.'],why:'«need» + to + verbo base.'},
+     {s:['My grandmother loves something.','She talks to her neighbors.'],use:'loves',ans:['My grandmother loves (talking|to talk) (to|with) her neighbors.'],why:'«love» acepta -ing o to + verbo.'}]},
+ 't4-tr': { n:'T4 · Adverbs of Degree',
+  L:[{say:'The apartment is quite nice, but it\'s too expensive for us.',q:'Why won\'t they rent the apartment?',o:['It costs too much.','It isn\'t nice.','It\'s too small.'],a:0,why:'«too expensive» = demasiado caro (es un problema). «quite nice» = bastante bonito.'},
+     {say:'I\'m a bit tired today, but I\'m really happy with my new job.',q:'How does the speaker feel about the new job?',o:['Very happy','A little happy','Not happy'],a:0,why:'«really happy» = muy feliz. «a bit» se refiere al cansancio.'}],
+  R:[{txt:'The waiting room was extremely crowded, so we decided to come back later.',q:'Which sentence is TRUE?',o:['There were a lot of people in the waiting room.','The waiting room was a bit empty.','They waited for a long time.'],a:0,why:'«extremely crowded» = lleno de gente; por eso volvieron después.'},
+     {txt:'This exercise is too difficult for beginners.',q:'Which sentence means the same?',o:['Beginners can\'t do this exercise easily.','Beginners love this exercise.','This exercise is very easy.'],a:0,why:'«too difficult» = más difícil de lo que pueden hacer.'}],
+  E:[{p:['The coffee is','too much hot','to drink right now.'],bad:1,fix:'The coffee is too hot to drink right now.',why:'Antes de un adjetivo va «too» solo: «too hot» (no «too much hot»).'},
+     {p:['She is','very','interested in the new course.'],bad:-1,fix:'',why:'Está bien: «very» + adjetivo.'}],
+  B:[{cue:'La reunión fue bastante larga.',t:['The','meeting','was','quite','long.'],x:['too much','very much'],ans:['The meeting was quite long.'],why:'«quite» + adjetivo = bastante.'},
+     {cue:'Hoy estoy un poco cansado.',t:['I\'m','a','bit','tired','today.'],x:['bits','lot'],ans:['I\'m a bit tired today.'],why:'«a bit» + adjetivo = un poco.'}],
+  J:[{s:['The room is very small.','We can\'t put a bed in it.'],use:'too … to',ans:['The room is too small (to put a bed in( it|)|for a bed).'],why:'«too» + adjetivo + «to» + verbo = demasiado … para …'},
+     {s:['The test was very, very difficult.','Only a few students passed.'],use:'extremely … so',ans:['The test was extremely difficult so only a few students passed.'],why:'«extremely» = muy, muy; «so» introduce la consecuencia.'}]},
+ 't5-tr': { n:'T5 · Comparatives + not as…as',
+  L:[{say:'The new clinic is bigger than the old one, but it isn\'t as close to my house.',q:'Which clinic is closer to the speaker\'s house?',o:['The old clinic','The new clinic','Both are the same'],a:0,why:'«isn\'t as close» = la nueva no está tan cerca → la vieja está más cerca.'},
+     {say:'Taking the train is cheaper than flying, but it\'s slower.',q:'What is true about the train?',o:['It costs less and takes more time.','It costs more and is faster.','It is as fast as flying.'],a:0,why:'«cheaper» = más barato; «slower» = más lento.'}],
+  R:[{txt:'My English class on Tuesday is not as difficult as the Thursday class.',q:'Which sentence means the same?',o:['The Thursday class is more difficult.','The Tuesday class is more difficult.','Both classes are equally difficult.'],a:0,why:'«not as difficult as» = menos difícil → la del jueves es más difícil.'},
+     {txt:'Rent in the city center is more expensive than rent in my neighborhood.',q:'Which sentence means the same?',o:['Rent in my neighborhood isn\'t as expensive as in the city center.','Rent in my neighborhood is as expensive as in the center.','Rent in the city center is cheaper.'],a:0,why:'Si el centro es más caro, mi barrio «isn\'t as expensive as» el centro.'}],
+  E:[{p:['This phone','is more cheaper','than my old one.'],bad:1,fix:'This phone is cheaper than my old one.',why:'Adjetivo corto → -er sin «more»: «cheaper».'},
+     {p:['My sister','is not as tall','than me.'],bad:2,fix:'My sister is not as tall as me.',why:'«not as … as»: el segundo también es «as», no «than».'}],
+  B:[{cue:'El martes no está tan ocupado como el lunes.',t:['Tuesday','isn\'t','as','busy','as','Monday.'],x:['than','busier'],ans:['Tuesday isn\'t as busy as Monday.'],why:'not as + adjetivo + as.'},
+     {cue:'Este apartamento es más grande que el otro.',t:['This','apartment','is','bigger','than','the','other','one.'],x:['more','biger'],ans:['This apartment is bigger than the other one.'],why:'big → bigger (se duplica la g) + than.'}],
+  J:[{s:['The bus takes 40 minutes.','The taxi takes 20 minutes.'],use:'not as … as',ans:['The taxi (is not|isn\'t) as slow as the bus.','The bus (is not|isn\'t) as fast as the taxi.','The bus (is not|isn\'t) as quick as the taxi.'],why:'El bus es más lento → «The bus isn\'t as fast as the taxi».'},
+     {s:['My old job was stressful.','My new job is less stressful.'],use:'more … than',ans:['My old job was more stressful than (my new job|my new one|the new one|my current job).'],why:'Adjetivo largo → more + adjetivo + than.'}]},
+ 't6-tr': { n:'T6 · Intensifiers with Comparatives',
+  L:[{say:'The new phone is a little more expensive, but the battery is much better.',q:'What is true?',o:['The battery is a lot better, and the price is only a bit higher.','The price is much higher.','The battery is only a little better.'],a:0,why:'«a little more expensive» = un poco más caro; «much better» = mucho mejor.'},
+     {say:'Walking is a lot healthier than driving, and for short trips it\'s only a bit slower.',q:'For short trips, walking is…',o:['slightly slower','much slower','faster'],a:0,why:'«only a bit slower» = solo un poco más lento (slightly).'}],
+  R:[{txt:'Our new apartment is far bigger than the old one, and the rent is only slightly higher.',q:'Which sentence is TRUE?',o:['The apartment is much bigger, and it costs a little more.','The apartment is a little bigger and much more expensive.','The rent is the same.'],a:0,why:'«far bigger» = mucho más grande; «slightly higher» = un poco más alto.'},
+     {txt:'Today the line at the bank was much shorter than yesterday.',q:'Which sentence means the same?',o:['Yesterday the line was a lot longer.','Yesterday the line was a bit shorter.','The line was the same as yesterday.'],a:0,why:'Si hoy fue mucho más corta, ayer fue mucho más larga (a lot longer).'}],
+  E:[{p:['My new job','is very better','than my old one.'],bad:1,fix:'My new job is much better than my old one.',why:'Con comparativos no se usa «very»: usa much / a lot / far.'},
+     {p:['The test','was a little easier','than we expected.'],bad:-1,fix:'',why:'Está bien: «a little» + comparativo.'}],
+  B:[{cue:'Esta ruta es mucho más rápida.',t:['This','route','is','much','faster.'],x:['very','more'],ans:['This route is much faster.'],why:'much + comparativo; «faster» ya es comparativo (sin more).'},
+     {cue:'Mi hermano es un poco mayor que yo.',t:['My','brother','is','a','bit','older','than','me.'],x:['very','more'],ans:['My brother is a bit older than me.'],why:'a bit + comparativo + than.'}],
+  J:[{s:['The large pizza costs $20.','The small pizza costs $19.'],use:'slightly / a little / a bit',ans:['The large pizza is (slightly|a little|a bit) more expensive than the small (pizza|one).','The small pizza is (slightly|a little|a bit) cheaper than the large (pizza|one).'],why:'Diferencia pequeña → slightly / a little / a bit + comparativo.'},
+     {s:['The old laptop takes 5 minutes to start.','The new laptop takes 10 seconds.'],use:'much / a lot / far',ans:['The new laptop is (much|a lot|far) (faster|quicker) than the old (laptop|one).','The old laptop is (much|a lot|far) slower than the new (laptop|one).'],why:'Diferencia grande → much / a lot / far + comparativo.'}]},
+ 't7-tr': { n:'T7 · Relative Clauses (defining)',
+  L:[{say:'The nurse who helped my father yesterday is from Lima.',q:'Which nurse is from Lima?',o:['The one that helped the speaker\'s father','The speaker\'s father','A nurse who lives in Lima now'],a:0,why:'«who helped my father» dice de qué enfermera se habla.'},
+     {say:'This is the bank where I opened my first account.',q:'What happened at this bank?',o:['The speaker opened an account there.','The speaker works there.','The speaker closed an account there.'],a:0,why:'«where» = el lugar en el que abrió su primera cuenta.'}],
+  R:[{txt:'The form that you need is on the second floor.',q:'Which sentence means the same?',o:['You need a form, and it is on the second floor.','You are on the second floor.','The second floor needs a form.'],a:0,why:'«that you need» identifica el formulario: el que necesitas está en el segundo piso.'},
+     {txt:'I have a friend who works at the city hall. She can help us with the documents.',q:'Which sentence is TRUE?',o:['The friend works at the city hall.','The documents are at the friend\'s house.','The speaker works at the city hall.'],a:0,why:'«a friend who works at the city hall» = la amiga trabaja allí.'}],
+  E:[{p:['The doctor','which I saw','was very kind.'],bad:1,fix:'The doctor who (that) I saw was very kind.',why:'Para personas se usa «who» o «that», no «which».'},
+     {p:['This is the restaurant','where we','had our first date.'],bad:-1,fix:'',why:'Está bien: «where» para lugares.'}],
+  B:[{cue:'La mujer que llamó es mi jefa.',t:['The','woman','who','called','is','my','boss.'],x:['which','where'],ans:['The woman who called is my boss.'],why:'Persona → who.'},
+     {cue:'Necesito el libro que me prestaste.',t:['I','need','the','book','that','you','lent','me.'],x:['who','where'],ans:['I need the book that you lent me.'],why:'Cosa → that / which.'}],
+  J:[{s:['I called the plumber.','He fixed our sink last month.'],use:'who',ans:['I called the plumber (who|that) fixed our sink last month.'],why:'«who» reemplaza a «He»: no repitas el pronombre.'},
+     {s:['We visited the town.','My grandparents were born there.'],use:'where',ans:['We visited the town where my grandparents were born.'],why:'«where» reemplaza a «there».'}]},
+ 't8-tr': { n:'T8 · Sequencers & Linkers',
+  L:[{say:'First, fill in the form. Then, take a number and wait. Finally, show your ID at window three.',q:'What do you do last?',o:['Show your ID','Take a number','Fill in the form'],a:0,why:'«Finally» = por último.'},
+     {say:'I wanted to call you, but my phone had no battery, so I sent you an email.',q:'Why did the speaker send an email?',o:['Because the phone had no battery','Because email is faster','Because the speaker didn\'t want to talk'],a:0,why:'«so» introduce la consecuencia: no tenía batería → envió un correo.'}],
+  R:[{txt:'First we booked the tickets. After that, we reserved a hotel. Finally, we packed our bags.',q:'What did they do second?',o:['They reserved a hotel.','They packed their bags.','They booked the tickets.'],a:0,why:'«After that» = después de lo primero → segundo paso.'},
+     {txt:'The meeting was cancelled because the manager was sick.',q:'Which sentence means the same?',o:['The manager was sick, so the meeting was cancelled.','The meeting was cancelled, so the manager was sick.','The manager cancelled the meeting, but he wasn\'t sick.'],a:0,why:'«because» da la causa; «so» da la consecuencia.'}],
+  E:[{p:['It was raining,','because','we stayed at home.'],bad:1,fix:'It was raining, so we stayed at home.',why:'Quedarse en casa es la CONSECUENCIA de la lluvia → «so».'},
+     {p:['First, mix the flour and the eggs.','Then,','add the milk slowly.'],bad:-1,fix:'',why:'Está bien: First → Then.'}],
+  B:[{cue:'Primero llama a la clínica. Luego confirma la hora.',t:['First,','call','the','clinic.','Then,','confirm','the','time.'],x:['Finally,','Because'],ans:['First, call the clinic. Then, confirm the time.'],why:'«Luego» = Then.'},
+     {cue:'Estaba cansado, así que me fui a casa temprano.',t:['I','was','tired,','so','I','went','home','early.'],x:['because','but'],ans:['I was tired, so I went home early.'],why:'«así que» = so.'}],
+  J:[{s:['The store was closed.','We went to another one.'],use:'so',ans:['The store was closed so we went to (another one|another store|a different one|a different store).'],why:'«so» une la causa con la consecuencia.'},
+     {s:['I couldn\'t sleep.','My neighbors were very noisy.'],use:'because',ans:['I couldn\'t sleep because my neighbors were (very |really |so |)noisy.'],why:'«because» introduce la causa.'}]},
+ 't9-tr': { n:'T9 · Superlatives with in / of',
+  L:[{say:'This is the cheapest phone in the store, but it\'s the slowest of the three I tried.',q:'What is true about the phone?',o:['It costs the least in the store.','It is the fastest of the three.','It is the most expensive phone.'],a:0,why:'«the cheapest … in the store» = el más barato de la tienda.'},
+     {say:'December is the busiest month of the year for our restaurant.',q:'When does the restaurant have the most work?',o:['In December','All year','In January'],a:0,why:'«the busiest month of the year» = el mes con más trabajo.'}],
+  R:[{txt:'Of all my classmates, Luis lives the farthest from school.',q:'Which sentence is TRUE?',o:['Nobody in the class lives farther than Luis.','Luis lives the closest to school.','Luis lives at the school.'],a:0,why:'«the farthest» = el más lejos → nadie vive más lejos.'},
+     {txt:'Mount Everest is the highest mountain in the world.',q:'Which sentence means the same?',o:['No other mountain in the world is higher.','Everest is high, but it is not the highest.','Some mountains are higher than Everest.'],a:0,why:'Superlativo = ninguno lo supera.'}],
+  E:[{p:['She is','the most smart student','in the class.'],bad:1,fix:'She is the smartest student in the class.',why:'Adjetivo corto → the + -est: «the smartest».'},
+     {p:['This is','the best day','in my life.'],bad:2,fix:'This is the best day of my life.',why:'Con períodos de tiempo (my life, the year) se usa «of».'}],
+  B:[{cue:'Es el hotel más caro de la ciudad.',t:['It\'s','the','most','expensive','hotel','in','the','city.'],x:['of','more'],ans:['It\'s the most expensive hotel in the city.'],why:'Lugar → «in the city».'},
+     {cue:'Fue el día más feliz del año.',t:['It','was','the','happiest','day','of','the','year.'],x:['more','happier'],ans:['It was the happiest day of the year.'],why:'happy → the happiest; período → of the year.'}],
+  J:[{s:['Ana is 18. Rosa is 20. Carmen is 25.','They are three sisters.'],use:'the oldest … of',ans:['Carmen is the oldest (of the three sisters|of the sisters|of the three|of them|of the three of them).'],why:'Grupo de personas → «of».'},
+     {s:['There are many good restaurants in our town.','Lucha\'s restaurant is better than all of them.'],use:'the best … in',ans:['Lucha\'s (restaurant |)is the best (restaurant |)in (our|the) town.'],why:'Lugar → «in our town».'}]},
+ 't10-tr': { n:'T10 · Phrasal Verbs',
+  L:[{say:'Could you call me back after lunch? I\'m in a meeting now.',q:'What does the speaker want?',o:['A phone call later','A meeting after lunch','Lunch together'],a:0,why:'«call back» = devolver la llamada.'},
+     {say:'I\'m looking for my keys. I can\'t find them anywhere.',q:'What is the speaker doing?',o:['Trying to find the keys','Looking at the keys','Giving away the keys'],a:0,why:'«look for» = buscar (no «mirar»).'}],
+  R:[{txt:'Please fill out this form and hand it in at the front desk.',q:'Which sentence means the same?',o:['Complete the form and give it to the front desk.','Take the form home.','Read the form at the front desk.'],a:0,why:'«fill out» = llenar; «hand in» = entregar.'},
+     {txt:'Paula wanted to give up, but her friends encouraged her to keep going.',q:'Which sentence is TRUE?',o:['Paula thought about stopping.','Paula\'s friends wanted to stop.','Paula gave a present to her friends.'],a:0,why:'«give up» = rendirse, dejar de intentar.'}],
+  E:[{p:['Can you','turn off it,','please?'],bad:1,fix:'Can you turn it off, please?',why:'Con pronombre (it, him, her) va en el medio: «turn it off».'},
+     {p:['I need to','pick up my son','from school at three.'],bad:-1,fix:'',why:'Está bien: con un sustantivo puede ir «pick up my son» o «pick my son up».'}],
+  B:[{cue:'Me despierto a las seis todos los días.',t:['I','wake','up','at','six','every','day.'],x:['on','off'],ans:['I wake up at six every day.'],why:'«wake up» = despertarse.'},
+     {cue:'¿Puedes recogerla (a ella) en la estación?',t:['Can','you','pick','her','up','at','the','station?'],x:['it','on'],ans:['Can you pick her up at the station?'],why:'Pronombre en el medio: «pick her up».'}],
+  J:[{s:['I don\'t know the time of the meeting.','I will discover it soon.'],use:'find out',ans:['I will (soon |)find out the time of the meeting( soon|).','I will (soon |)find it out( soon|).'],why:'«find out» = averiguar, enterarse.'},
+     {s:['It\'s cold outside.','Wear your jacket.'],use:'put on',ans:['It is cold outside so put (on your jacket|your jacket on).','Put (on your jacket|your jacket on) because it is cold outside.'],why:'«put on» = ponerse (ropa).'}]},
+ 't11-tr': { n:'T11 · to-infinitive vs -ing',
+  L:[{say:'I promised to help my neighbor, so I can\'t go to the party.',q:'Why can\'t the speaker go to the party?',o:['She is going to help her neighbor.','She doesn\'t enjoy parties.','Her neighbor is at the party.'],a:0,why:'«promised to help» = prometió ayudar.'},
+     {say:'We finished painting the kitchen, and now we plan to clean the garden.',q:'What is next?',o:['Cleaning the garden','Painting the kitchen','Planning a party'],a:0,why:'«finished painting» ya pasó; «plan to clean» es lo siguiente.'}],
+  R:[{txt:'Martin stopped smoking last year.',q:'Which sentence means the same?',o:['Martin doesn\'t smoke now.','Martin stopped to smoke a cigarette.','Martin started smoking last year.'],a:0,why:'«stop + -ing» = dejar de hacerlo. «stop to smoke» sería parar PARA fumar.'},
+     {txt:'Do you mind waiting a few minutes? The doctor is almost ready.',q:'Which sentence is TRUE?',o:['The speaker is asking you to wait.','The doctor is waiting for you.','You have to come back tomorrow.'],a:0,why:'«Do you mind waiting…?» = ¿te molesta esperar? (pide que esperes).'}],
+  E:[{p:['She avoided','to answer','the question.'],bad:1,fix:'She avoided answering the question.',why:'«avoid» va con -ing: «avoided answering».'},
+     {p:['They decided','to move','to a bigger house.'],bad:-1,fix:'',why:'Está bien: «decide» + to + verbo.'}],
+  B:[{cue:'Espero verte pronto.',t:['I','hope','to','see','you','soon.'],x:['seeing','hoping'],ans:['I hope to see you soon.'],why:'«hope» + to + verbo.'},
+     {cue:'Sigue practicando todos los días.',t:['Keep','practicing','every','day.'],x:['to','practice'],ans:['Keep practicing every day.'],why:'«keep» + -ing.'}],
+  J:[{s:['He wants to study abroad.','This is his plan for next year.'],use:'plans',ans:['He plans to study abroad next year.','Next year he plans to study abroad.'],why:'«plan» + to + verbo.'},
+     {s:['My father cooks on Sundays.','He loves it. It\'s fun for him.'],use:'enjoys',ans:['My father enjoys cooking on Sundays.','On Sundays my father enjoys cooking.'],why:'«enjoy» + -ing.'}]},
+};
+const FMT = {
+  L:{i:'🎧',n:'Escucha',c:'Escucha y elige la respuesta correcta.',e:'Listen and choose the correct answer.'},
+  R:{i:'📖',n:'Lectura',c:'Lee y elige la opción correcta.',e:'Read and choose.'},
+  E:{i:'🔍',n:'Encuentra el error',c:'Toca la parte que tiene el error. Si todo está bien, toca «No tiene error».',e:'Find the mistake.'},
+  B:{i:'🧩',n:'Construye',c:'Ordena las fichas para formar la oración. ¡Cuidado: sobran fichas trampa!',e:'Build the sentence. Some tiles are traps.'},
+  J:{i:'✍️',n:'Une las oraciones',c:'Escribe UNA sola oración que una las dos ideas. Usa la palabra indicada.',e:'Join the sentences.'},
+};
+const ORDER = ['L','R','E','B','J'], PASS = 80;
+
+/* ───────── utilidades ───────── */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const CONTR = [[/\bcan't\b/g,'can not'],[/\bcannot\b/g,'can not'],[/\bwon't\b/g,'will not'],[/\b(\w+)n't\b/g,'$1 not'],[/\bi'm\b/g,'i am'],[/\b(he|she|it|that|there|what|who)'s\b/g,'$1 is'],[/\b(\w+)'re\b/g,'$1 are'],[/\b(\w+)'ll\b/g,'$1 will'],[/\b(\w+)'ve\b/g,'$1 have'],[/\b(\w+)'d\b/g,'$1 would']];
+function norm(s) {
+  s = String(s || '').toLowerCase().replace(/[’‘`´]/g, "'");
+  CONTR.forEach(([r, v]) => { s = s.replace(r, v); });
+  s = s.replace(/(\w)'s\b/g, '$1 is');   // «my father's cooking» = «my father is cooking» (y los posesivos se tratan igual en ambos lados)
+  return s.replace(/\$/g, ' ').replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function expand(p) {   // "(a|b) c( d|)" → todas las variantes
+  const m = p.match(/\(([^()]*)\)/);
+  if (!m) return [p];
+  return m[1].split('|').flatMap(alt => expand(p.slice(0, m.index) + alt + p.slice(m.index + m[0].length)));
+}
+function accepts(list, input, strict) {
+  if (strict) { const t = x => String(x || '').replace(/[’‘`´]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').replace(/\s([.,?!;:])/g, '$1').trim(); const n = t(input); return list.some(a => expand(a).some(v => t(v) === n)); }
+  const n = norm(input); return list.some(a => expand(a).some(v => norm(v) === n)); }
+function firstAns(list) { return expand(list[0])[0].replace(/\s+/g, ' ').replace(/\s([.,?!])/g, '$1'); }
+let VOICE = null;
+function pickVoice() { try { const vs = speechSynthesis.getVoices(); VOICE = vs.find(v => /en[-_]US/i.test(v.lang) && /Google|Samantha|Aria|Jenny|Natural/i.test(v.name)) || vs.find(v => /en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; } catch (e) {} }
+try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {}
+function speak(t, slow) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; if (VOICE) u.voice = VOICE; u.rate = slow ? .68 : (document.body.dataset.level === 'pre-a1' ? .8 : .9); speechSynthesis.speak(u); return true; } catch (e) { return false; } }
+function volver() { if (document.referrer) location.href = document.referrer; else if (history.length > 1) history.back(); else location.href = 'https://jucum-english-center.netlify.app/'; }
+
+/* ───────── estado ───────── */
+const tid = new URLSearchParams(location.search).get('t') || '';
+const TOP = BANK[tid];
+let QS = [], cur = 0, hits = [], answered = false;
+function pick() { QS = ORDER.map(f => ({ f, d: TOP[f][Math.floor(Math.random() * TOP[f].length)] })); cur = 0; hits = []; }
+function bar() { $('#hC').textContent = (QS.length ? Math.min(cur + 1, 5) : 0) + '/5'; $('#pf').style.width = (Math.min(cur, 5) / 5 * 100) + '%'; }
+
+function intro() {
+  $('#hT').textContent = '🎯 Reto · ' + TOP.n.replace(/^T\d+\s*·\s*/, '');
+  $('#app').innerHTML = `<div class="intro"><h1>🎯 Reto del tema · ${esc(TOP.n)}</h1>
+    <p>Riega tu arbolito con 5 preguntas como las del examen. Si aciertas <b>4 de 5</b>, ¡tu árbol florece 🌸 y el tema queda dominado!</p>
+    <div class="fmts">${ORDER.map(f => `<div><span>${FMT[f].i}</span>${FMT[f].n}</div>`).join('')}</div>
+    <p>Tómate tu tiempo: cada respuesta cuenta la primera vez que la marcas.</p>
+    <button class="btn" type="button" onclick="start()">Empezar el reto</button></div>`;
+  bar();
+}
+function start() { pick(); show(); }
+
+function show() {
+  answered = false; bar();
+  const { f, d } = QS[cur], F = FMT[f];
+  let h = `<div class="q"><div class="qtag"><span class="i">${F.i}</span>${cur + 1}/5 · ${d.c ? 'Escribe' : F.n}</div><div class="consigna">${esc(d.c || F.c)}<small>${d.c ? 'Write.' : F.e}</small></div>`;
+  if (f === 'L') {
+    h += `<div class="say"><button type="button" onclick="speak(QS[cur].d.say)">🔊 Escuchar</button><button type="button" class="slow" onclick="speak(QS[cur].d.say,true)">🐢 Más lento</button></div>
+      <div class="ask">${esc(d.q)}</div><div class="opts">${optBtns(d)}</div>`;
+  } else if (f === 'R') {
+    h += `<div class="txt">${esc(d.txt)}</div><div class="ask">${esc(d.q)}</div><div class="opts">${optBtns(d)}</div>`;
+  } else if (f === 'E') {
+    h += `<div class="segs">${d.p.map((s, i) => `<button type="button" class="seg" data-s="${i}" onclick="selSeg(${i})">${esc(s)}</button>`).join('')}</div>
+      <button type="button" class="noerr" data-s="-1" onclick="selSeg(-1)">✓ No tiene error</button>
+      <button class="btn" type="button" id="chk" disabled onclick="checkE()">Comprobar</button>`;
+  } else if (f === 'B') {
+    const tiles = shuf(d.t.concat(d.x)); QS[cur].tiles = tiles; QS[cur].line = [];
+    h += `<div class="consigna" style="background:#fff">🇪🇸 ${esc(d.cue)}</div><div class="line" id="line"></div>
+      <div class="tiles">${tiles.map((t, i) => `<button type="button" class="tile" data-t="${i}" onclick="addTile(${i})">${esc(t)}</button>`).join('')}</div>
+      <div class="row"><button class="btn o" type="button" onclick="clearLine()">↺ Borrar</button><button class="btn" type="button" id="chk" disabled onclick="checkB()">Comprobar</button></div>`;
+  } else {
+    h += `<div class="pair">${d.s.map((x, k) => `<div>${d.s.length > 1 && !d.c ? ['1️⃣', '2️⃣', '3️⃣'][k] + ' ' : ''}${esc(x)}</div>`).join('')}</div><span class="use">Usa: ${esc(d.use)}</span>
+      <textarea id="wr" placeholder="Escribe tu oración aquí…" autocomplete="off" autocapitalize="sentences" spellcheck="false" oninput="document.getElementById('chk').disabled=!this.value.trim()"></textarea>
+      <button class="btn" type="button" id="chk" disabled onclick="checkJ()">Comprobar</button>`;
+  }
+  h += `<div id="fb"></div></div>`;
+  $('#app').innerHTML = h; window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (f === 'L') setTimeout(() => speak(d.say), 350);
+}
+function optBtns(d) { const ord = shuf(d.o.map((_, i) => i)); QS[cur].ord = ord; return ord.map(i => `<button type="button" class="opt" data-o="${i}" onclick="checkO(${i})">${esc(d.o[i])}</button>`).join(''); }
+function feedback(ok, extra) {
+  if (answered) return; answered = true; hits[cur] = ok;
+  const d = QS[cur].d;
+  $('#fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}">${ok ? '✅ ¡Correcto!' : '❌ No es correcto.'} ${esc(d.why)}${extra || ''}</div>
+    <div class="row" style="margin-top:10px"><button class="btn" type="button" onclick="next()">${cur < 4 ? 'Siguiente →' : 'Ver mi resultado'}</button></div>`;
+  document.querySelectorAll('.opt,.seg,.noerr,.tile,#chk').forEach(b => { b.disabled = true; });
+  const t = $('#wr'); if (t) t.disabled = true;
+  setTimeout(() => { const el = $('#fb'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
+}
+function checkO(i) {
+  if (answered) return; const d = QS[cur].d, ok = i === d.a;
+  document.querySelectorAll('.opt').forEach(b => { const o = +b.dataset.o; if (o === d.a) b.classList.add('ok'); else if (o === i) b.classList.add('bad'); });
+  feedback(ok, QS[cur].f === 'L' ? `<span class="sc">🔊 “${esc(d.say)}”</span>` : '');
+}
+let segSel = null;
+function selSeg(i) { if (answered) return; segSel = i; document.querySelectorAll('.seg,.noerr').forEach(b => b.classList.toggle('on', +b.dataset.s === i)); $('#chk').disabled = false; }
+function checkE() {
+  const d = QS[cur].d, ok = segSel === d.bad;
+  document.querySelectorAll('.seg,.noerr').forEach(b => { const s = +b.dataset.s; b.classList.remove('on'); if (s === d.bad) b.classList.add('ok'); else if (s === segSel) b.classList.add('bad'); });
+  feedback(ok, d.bad >= 0 ? `<span class="ans">✔ ${esc(d.fix)}</span>` : ''); segSel = null;
+}
+function drawLine() { const q = QS[cur]; $('#line').innerHTML = q.line.map((ti, k) => `<button type="button" class="tile" onclick="rmTile(${k})">${esc(q.tiles[ti])}</button>`).join(''); document.querySelectorAll('.tiles .tile').forEach(b => b.classList.toggle('used', q.line.includes(+b.dataset.t))); $('#chk').disabled = !q.line.length; }
+function addTile(i) { if (answered) return; const q = QS[cur]; if (!q.line.includes(i)) q.line.push(i); drawLine(); }
+function rmTile(k) { if (answered) return; QS[cur].line.splice(k, 1); drawLine(); }
+function clearLine() { if (answered) return; QS[cur].line = []; drawLine(); }
+function checkB() { const q = QS[cur], s = q.line.map(i => q.tiles[i]).join(' '); feedback(accepts(q.d.ans, s, q.d.strict), `<span class="ans">✔ ${esc(firstAns(q.d.ans))}</span>`); }
+function checkJ() { const d = QS[cur].d, v = $('#wr').value; feedback(accepts(d.ans, v, d.strict), `<span class="ans">✔ ${esc(firstAns(d.ans))}</span>`); }
+function next() { cur++; if (cur < 5) show(); else end(); }
+
+function end() {
+  bar();
+  const n = hits.filter(Boolean).length, pct = n * 20, ok = pct >= PASS;
+  $('#app').innerHTML = `<div class="end"><div class="em">${ok ? '🌸' : '💧'}</div>
+    <h2>${ok ? '¡Tu árbol floreció!' : 'Tu arbolito necesita un poco más de agua'}</h2>
+    <div class="big">${n}/5</div>
+    <div class="dots">${hits.map((h, i) => `<span class="${h ? 'y' : 'n'}">${i + 1}</span>`).join('')}</div>
+    <p>${ok ? 'Dominaste este tema: ya cuenta en tu avance y te prepara para el examen. Vuelve a <b>🌳 Mi bosque</b> para leer la frase que ahora puedes entender.'
+            : 'Necesitas 4 de 5 para que florezca. Repasa el Resumen del tema y vuelve a intentarlo: cada intento trae preguntas distintas.'}</p>
+    <div class="row">${ok ? '' : '<button class="btn o" type="button" onclick="start()">Intentar otra vez</button>'}<button class="btn" type="button" onclick="volver()">Volver a la plataforma</button></div></div>`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  try { window.JUCUM_OWN_PANEL = true; window.dispatchEvent(new CustomEvent('jucum:done', { detail: { score: pct, pass: PASS, finished: ok } })); } catch (e) {}
+}
+
+if (!TOP) $('#app').innerHTML = '<div class="err">😕 No encontramos este reto. Vuelve a 🌳 Mi bosque e intenta otra vez.</div>';
+else intro();
+</script>
+<script src="https://jucum-english-center.netlify.app/jucum-connect.js"></script>
+</body>
+</html>
