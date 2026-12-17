@@ -348,6 +348,8 @@ var OUTBOX='jucum_exam_outbox_v1';
 function outboxRead(){ try{ var a=JSON.parse(localStorage.getItem(OUTBOX)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
 function outboxWrite(a){ try{ localStorage.setItem(OUTBOX,JSON.stringify(a.slice(-20))); }catch(e){} }
 async function postAttempt(row,ms){
+  /* NOTA-ENTERA-V1: la base guarda correct/total/score como enteros; un decimal hacía rechazar el intento */
+  row=Object.assign({},row,{correct:Math.round(Number(row.correct)||0),total:Math.round(Number(row.total)||0),score:Math.round(Number(row.score)||0)});
   var ctrl=new AbortController(); var to=setTimeout(function(){ctrl.abort();},ms||25000);
   try{
     var r=await fetch(SB_URL+'/rest/v1/diagnostic_attempts',{method:'POST',signal:ctrl.signal,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([row])});
@@ -470,7 +472,7 @@ hits:'Aciertos',time:'Tiempo',score:'Nota',needed:'Nota mínima',breakT:'📊 Tu
 neuroEnd:'<b>Neuro:</b> pase lo que pase con la nota, cada pregunta de hoy también fue práctica — tu cerebro siguió aprendiendo. Sigue con tus minutos diarios. 🌱',
 backPlat:'↩ Volver a la plataforma',
 tabWarn:'📵 Quédate en tu examen — la salida quedó registrada',
-tT:'Panel del profesor · Examen M2',tS:'Un intento por alumno · nota automática por parte · salidas de pestaña.',
+tT:'Panel del profesor · Examen de fin de módulo',tS:'Un intento por alumno · nota automática por parte · salidas de pestaña.',
 tGroup:'Grupo',tAll:'Todos los grupos',tRefresh:'↻ Actualizar',tLoad:'Cargando…',tFail:'No se pudieron cargar los datos. Revisa tu internet e intenta «Actualizar».',tNone:'Aún no hay alumnos que hayan rendido.',
 tAvg:'Promedio',tDone:'Rindieron',tExits:'salidas de pestaña',view:'Ver respuestas',variant:'Versión',
 yourAns:'Su respuesta: ',correctAns:'Correcta: ',noAns:'(sin responder)',back:'← Volver',
@@ -499,7 +501,7 @@ hits:'Correct',time:'Time',score:'Score',needed:'Pass mark',breakT:'📊 Your re
 neuroEnd:'<b>Neuro:</b> whatever the grade, every question today was also practice — your brain kept learning. Keep your daily minutes. 🌱',
 backPlat:'↩ Back to the platform',
 tabWarn:'📵 Stay on your exam — the exit was logged',
-tT:'Teacher panel · M2 Exam',tS:'One attempt per student · automatic score by part · tab exits.',
+tT:'Teacher panel · End-of-module exam',tS:'One attempt per student · automatic score by part · tab exits.',
 tGroup:'Group',tAll:'All groups',tRefresh:'↻ Refresh',tLoad:'Loading…',tFail:'Could not load data. Check your internet and press "Refresh".',tNone:'No students have taken it yet.',
 tAvg:'Average',tDone:'Took it',tExits:'tab exits',view:'View answers',variant:'Version',
 yourAns:'Their answer: ',correctAns:'Correct: ',noAns:'(not answered)',back:'← Back',
