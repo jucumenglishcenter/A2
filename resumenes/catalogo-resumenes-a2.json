@@ -1,0 +1,265 @@
+{
+  "nota": "Referencia para armar los catálogos nuevos de A2. No se importa tal cual: faltan las prácticas de cada tema.",
+  "modulos": [
+    {
+      "module": "Explaining past events and problems",
+      "emoji": "🧩",
+      "level": "a2",
+      "summaries": [
+        {
+          "id": "a2-past-continuous-sum",
+          "type": "summary",
+          "name": "Resumen · Past continuous",
+          "group": "T1 · Past continuous",
+          "spotlight": false,
+          "pass": 85,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/past-continuous.html"
+        },
+        {
+          "id": "a2-past-simple-vs-continuous-sum",
+          "type": "summary",
+          "name": "Resumen · Past simple vs past continuous",
+          "group": "T2 · Past simple vs past continuous",
+          "spotlight": false,
+          "pass": 85,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/past-simple-vs-continuous.html"
+        },
+        {
+          "id": "a2-linking-a-story-sum",
+          "type": "summary",
+          "name": "Resumen · Linking a story",
+          "group": "T3 · Linking a story",
+          "spotlight": false,
+          "pass": 85,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/linking-a-story.html"
+        },
+        {
+          "id": "a2-irregular-verbs-sum",
+          "type": "summary",
+          "name": "Resumen · Irregular verbs",
+          "group": "★ Irregular verbs",
+          "spotlight": true,
+          "pass": 75,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/irregular-verbs.html"
+        },
+        {
+          "id": "a2-used-to-sum",
+          "type": "summary",
+          "name": "Resumen · Used to",
+          "group": "★ Used to",
+          "spotlight": true,
+          "pass": 75,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/used-to.html"
+        }
+      ]
+    },
+    {
+      "module": "Experience and progress",
+      "emoji": "🏆",
+      "level": "a2",
+      "summaries": [
+        {
+          "id": "a2-present-perfect-ever-never-sum",
+          "type": "summary",
+          "name": "Resumen · Present perfect: ever / never",
+          "group": "T1 · Present perfect: ever / never",
+          "spotlight": false,
+          "pass": 85,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/present-perfect-ever-never.html"
+        },
+        {
+          "id": "a2-present-perfect-just-already-yet-sum",
+          "type": "summary",
+          "name": "Resumen · Present perfect: just / already / yet",
+          "group": "T2 · Present perfect: just / already / yet",
+          "spotlight": false,
+          "pass": 85,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/present-perfect-just-already-yet.html"
+        },
+        {
+          "id": "a2-present-perfect-for-since-sum",
+          "type": "summary",
+          "name": "Resumen · Present perfect: for / since",
+          "group": "T3 · Present perfect: for / since",
+          "spotlight": false,
+          "pass": 85,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/present-perfect-for-since.html"
+        },
+        {
+          "id": "a2-present-perfect-vs-past-simple-sum",
+          "type": "summary",
+          "name": "Resumen · Present perfect vs past simple",
+          "group": "T4 · Present perfect vs past simple",
+          "spotlight": false,
+          "pass": 85,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/present-perfect-vs-past-simple.html"
+        },
+        {
+          "id": "a2-been-vs-gone-sum",
+          "type": "summary",
+          "name": "Resumen · Been vs gone",
+          "group": "★ Been vs gone",
+          "spotlight": true,
+          "pass": 75,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/been-vs-gone.html"
+        }
+      ]
+    },
+    {
+      "module": "Describing people, work and options",
+      "emoji": "👥",
+      "level": "a2",
+      "summaries": [
+        {
+          "id": "a2-present-simple-vs-continuous-sum",
+          "type": "summary",
+          "name": "Resumen · Present simple vs present continuous",
+          "group": "T1 · Present simple vs present continuous",
+          "spotlight": false,
+          "pass": 85,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/present-simple-vs-continuous.html"
+        },
+        {
+          "id": "a2-comparing-sum",
+          "type": "summary",
+          "name": "Resumen · Comparing",
+          "group": "T2 · Comparing",
+          "spotlight": false,
+          "pass": 85,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/comparing.html"
+        },
+        {
+          "id": "a2-too-enough-sum",
+          "type": "summary",
+          "name": "Resumen · Too / enough",
+          "group": "T3 · Too / enough",
+          "spotlight": false,
+          "pass": 85,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/too-enough.html"
+        },
+        {
+          "id": "a2-relative-clauses-sum",
+          "type": "summary",
+          "name": "Resumen · Relative clauses",
+          "group": "T4 · Relative clauses",
+          "spotlight": false,
+          "pass": 85,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/relative-clauses.html"
+        },
+        {
+          "id": "a2-adverbs-sum",
+          "type": "summary",
+          "name": "Resumen · Adverbs",
+          "group": "★ Adverbs",
+          "spotlight": true,
+          "pass": 75,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/adverbs.html"
+        },
+        {
+          "id": "a2-passive-expressions-sum",
+          "type": "summary",
+          "name": "Resumen · Passive expressions",
+          "group": "★ Passive expressions",
+          "spotlight": true,
+          "pass": 75,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/passive-expressions.html"
+        }
+      ]
+    },
+    {
+      "module": "Quantities, services and responsibilities",
+      "emoji": "🧾",
+      "level": "a2",
+      "summaries": [
+        {
+          "id": "a2-quantifiers-sum",
+          "type": "summary",
+          "name": "Resumen · Quantifiers",
+          "group": "T1 · Quantifiers",
+          "spotlight": false,
+          "pass": 85,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/quantifiers.html"
+        },
+        {
+          "id": "a2-could-may-sum",
+          "type": "summary",
+          "name": "Resumen · Could / may",
+          "group": "T2 · Could / may",
+          "spotlight": false,
+          "pass": 85,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/could-may.html"
+        },
+        {
+          "id": "a2-must-have-to-sum",
+          "type": "summary",
+          "name": "Resumen · Rules: must / have to",
+          "group": "T3 · Rules: must / have to",
+          "spotlight": false,
+          "pass": 85,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/must-have-to.html"
+        },
+        {
+          "id": "a2-polite-questions-sum",
+          "type": "summary",
+          "name": "Resumen · Polite questions",
+          "group": "★ Polite questions",
+          "spotlight": true,
+          "pass": 75,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/polite-questions.html"
+        }
+      ]
+    },
+    {
+      "module": "Plans and possibilities",
+      "emoji": "🔮",
+      "level": "a2",
+      "summaries": [
+        {
+          "id": "a2-future-forms-sum",
+          "type": "summary",
+          "name": "Resumen · Future forms",
+          "group": "T1 · Future forms",
+          "spotlight": false,
+          "pass": 85,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/future-forms.html"
+        },
+        {
+          "id": "a2-will-might-sum",
+          "type": "summary",
+          "name": "Resumen · Will / might",
+          "group": "T2 · Will / might",
+          "spotlight": false,
+          "pass": 85,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/will-might.html"
+        },
+        {
+          "id": "a2-zero-first-conditional-sum",
+          "type": "summary",
+          "name": "Resumen · Zero and first conditional",
+          "group": "T3 · Zero and first conditional",
+          "spotlight": false,
+          "pass": 85,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/zero-first-conditional.html"
+        },
+        {
+          "id": "a2-time-clauses-sum",
+          "type": "summary",
+          "name": "Resumen · Time clauses",
+          "group": "T4 · Time clauses",
+          "spotlight": false,
+          "pass": 85,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/time-clauses.html"
+        },
+        {
+          "id": "a2-tag-questions-sum",
+          "type": "summary",
+          "name": "Resumen · Tag questions",
+          "group": "★ Tag questions",
+          "spotlight": true,
+          "pass": 75,
+          "url": "https://jucumenglishcenter.github.io/A2/resumenes/tag-questions.html"
+        }
+      ]
+    }
+  ]
+}
